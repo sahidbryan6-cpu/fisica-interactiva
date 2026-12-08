@@ -32,6 +32,10 @@ const ICON = {
   user: sv('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>')
 };
 
+/* Marca: plano inclinado con una esfera (la primera figura de cualquier curso de física) */
+const MARK = `<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#f2c14e"/>
+  <path d="M5 25.5h22L5 12z" fill="#0e1014"/><circle class="ball" cx="17.9" cy="14.8" r="3" fill="#0e1014"/></svg>`;
+
 const UI = (() => {
   /* Anillo de progreso: usa --c1 del contenedor para el color */
   function ring(pct, size = 64, stroke = 6, label = true) {
@@ -55,11 +59,11 @@ const UI = (() => {
   function videoCard(key) {
     const v = VIDEOS[key];
     if (!v) return '';
-    return `<figure class="video" data-tilt>
+    return `<figure class="video">
       <button class="vplay" data-id="${esc(v.id)}" aria-label="Reproducir video: ${esc(v.t)}">
         <img class="vthumb" src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy">
         <span class="vshade"></span><span class="play">${ICON.play}</span>${v.d ? `<span class="vlen">${esc(v.d)}</span>` : ''}
-        <span class="vbadge">${ICON.video} Video en español</span>
+        <span class="vbadge">Video · español</span>
       </button>
       <figcaption><b>${esc(v.t)}</b><span class="vsrc">${esc(v.c)} · <a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">Abrir en YouTube</a></span></figcaption>
     </figure>`;

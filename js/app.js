@@ -19,10 +19,8 @@ const App = (() => {
     const u = Auth.current();
     document.body.innerHTML = `
       <button class="skip" id="skip">Saltar al contenido</button>
-      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
       <header class="top">
-        <a class="brand" href="#inicio" aria-label="Física Interactiva, inicio">
-          <span class="logo"><i></i><i></i><i></i><b></b></span><span class="b-txt">Física <em>Interactiva</em></span></a>
+        <a class="brand" href="#inicio" aria-label="Física Interactiva, inicio">${MARK}<span class="b-txt">Física <em>Interactiva</em></span></a>
         <nav class="mainnav" aria-label="Principal">
           <a href="#inicio" data-r="inicio">Inicio</a>
           <div class="dd"><button class="dd-btn" aria-expanded="false">Temas ${ICON.down}</button>
@@ -70,12 +68,40 @@ const App = (() => {
   }
 
   /* ---------- Portada ---------- */
-  function heroOrbit() {
-    return `<div class="orbit" aria-hidden="true">
-      <div class="core"><canvas id="atom"></canvas></div>
-      <div class="ring-o"></div><div class="ring-o r2"></div>
-      <div class="spin">${TEMAS.map((t, i) => `<a class="bubble" href="#tema-${t.id}" style="--i:${i};--n:${TEMAS.length};${temaVars(t)}" tabindex="-1">
-        <span class="bub-in">${UI.photo('t' + t.id, 'kb')}<em>${t.nombre}</em></span></a>`).join('')}</div>
+  /* Figuras anotadas: posición en % del recuadro 4:3, fórmula y lectura de cada marca */
+  const FIGS = {
+    1: { lugar: 'Puente Golden Gate, San Francisco', a: [[18, 42, 'ΣF = 0', 'la torre no se traslada ni gira'], [41, 50, 'T', 'tensión en los tirantes']] },
+    2: { lugar: 'Montaña rusa con curvas cerradas', a: [[57, 10, 'a = v² / r', 'aceleración hacia el centro'], [37, 62, 'N', 'la estructura empuja hacia arriba']] },
+    3: { lugar: 'Géiser Castle, Yellowstone', a: [[38, 50, 'n = c / v', 'el vapor refracta y separa la luz'], [9, 60, '≈ 42°', 'ángulo del arcoíris']] },
+    4: { lugar: 'Locomotora de vapor JNR clase C62', a: [[66, 44, 'Q₁', 'calor que entra en la caldera'], [50, 78, 'W = Q₁ − Q₂', 'parte del calor mueve las ruedas']] },
+    5: { lugar: 'Tormenta eléctrica nocturna', a: [[60, 25, 'q < 0', 'la base de la nube se carga'], [39, 62, 'E ≈ 3 MV/m', 'el aire deja de aislar']] },
+    6: { lugar: 'Una ciudad vista de noche desde el avión', a: [[50, 48, 'P = V · I', 'potencia de cada luminaria'], [24, 72, 'I', 'corriente por la red de calles']] },
+    7: { lugar: 'Aurora boreal sobre un lago helado', a: [[42, 33, 'F = q v × B', 'partículas desviadas por el campo'], [70, 14, 'B ≈ 50 μT', 'campo magnético terrestre']] }
+  };
+  const SLIDE_MS = 7000;
+
+  function exhibit() {
+    const slides = TEMAS.map((t, i) => `<div class="ex-slide${i ? '' : ' on'}" style="${temaVars(t)}">${UI.photo('t' + t.id)}
+      ${FIGS[t.id].a.map(([x, y, f, d], k) => `<span class="ann${x > 58 ? ' l' : ''}" style="--x:${x}%;--y:${y}%;--k:${k}"><i></i><s></s><span><b>${f}</b><small>${d}</small></span></span>`).join('')}</div>`).join('');
+    return `<figure class="ex" style="${temaVars(TEMAS[0])};--dur:${SLIDE_MS}ms" aria-roledescription="carrusel" aria-label="Figuras de los siete temas">
+      <div class="ex-stage">${slides}<span class="ex-crop" aria-hidden="true"></span></div>
+      <div class="ex-rule" aria-hidden="true"></div>
+      <figcaption class="ex-cap"><span class="mono" id="ex-n">FIG. 01</span><span id="ex-t"></span><a class="tlink" id="ex-go" href="#tema-1">Abrir tema ${ICON.right}</a></figcaption>
+      <div class="ex-idx">${TEMAS.map((t, i) => `<button type="button" style="${temaVars(t)}" class="${i ? '' : 'on'}" aria-label="${t.nombre}"><i></i>${String(t.id).padStart(2, '0')}</button>`).join('')}</div>
+    </figure>`;
+  }
+
+  function topicIndex() {
+    return `<div class="idx-wrap">
+      <ol class="idx">${TEMAS.map((t, i) => { const sc = Progress.temaScore(t);
+        return `<li class="rv" style="--d:${i * 50}ms"><a class="idx-row" href="#tema-${t.id}" style="${temaVars(t)}" data-i="${i}">
+          <span class="idx-n">${String(t.id).padStart(2, '0')}</span>
+          <span class="idx-name">${t.nombre}</span>
+          <span class="idx-frase">${t.frase}</span>
+          <span class="idx-meta"><span>${t.subtemas.length} subtemas · ${PB.ofTema(t.id).length} problemas</span><span>${sc.pct}% completado</span>${UI.bar(sc.pct)}</span>
+          <span class="idx-go">${ICON.right}</span>
+          <span class="idx-thumb">${UI.photo('t' + t.id)}</span></a></li>`; }).join('')}</ol>
+      <div class="idx-float" aria-hidden="true">${TEMAS.map((t) => UI.photo('t' + t.id)).join('')}</div>
     </div>`;
   }
 
@@ -85,83 +111,115 @@ const App = (() => {
     const strip = (list) => list.map((k) => { const t = TEMAS.find((x) => x.id === +k.split('.')[0]); const s = t.subtemas.find((x) => x.id === k);
       return `<a class="m-card" href="#tema-${t.id}" data-sub="${k}" style="${temaVars(t)}">${UI.photo(k)}<span><small>${k}</small>${s ? s.t : ''}</span></a>`; }).join('');
     const half = Math.ceil(photos.length / 2);
+    const goLabel = nx ? (all.seen ? `Seguir con ${nx.s.id} ${nx.s.t}` : `Empezar con ${nx.t.nombre}`) : '';
     view().innerHTML = `
       <section class="hero">
         <div class="hero-txt">
-          <span class="pill"><i class="dot"></i> Curso de Física General · ${TEMAS.length} temas</span>
-          <h1>La física que <span class="rot-wrap"><span class="rot grad-t">mueve</span></span><br>tu mundo</h1>
-          <p class="lead">Aprende estática, dinámica, óptica, termodinámica, electricidad y magnetismo con fotos reales, simulaciones que puedes controlar, videos en español, problemas con datos nuevos cada vez y exámenes con calificación.</p>
-          <div class="cta">${nx ? `<a class="btn glow big" href="#tema-${nx.t.id}" data-sub="${nx.s.id}" id="go-next">${all.seen ? 'Continuar' : 'Empezar ahora'} ${ICON.right}</a>` : '<a class="btn glow big" href="#progreso">Ver mi progreso</a>'}
-            <a class="btn ghost big" href="#temas" id="go-temas">Explorar temas</a></div>
-          <dl class="stats">
-            <div><dd data-count="${totalSubs()}">${totalSubs()}</dd><dt>subtemas</dt></div>
-            <div><dd data-count="${totalVideos()}">${totalVideos()}</dd><dt>videos</dt></div>
-            <div><dd data-count="${PB.items.length}">${PB.items.length}</dd><dt>problemas</dt></div>
-            <div><dd data-count="${TEMAS.length * 3}">${TEMAS.length * 3}</dd><dt>minijuegos</dt></div>
+          <span class="kick">Curso de Física General</span>
+          <h1>Todo lo que se mueve tiene una <span>explicación</span>.</h1>
+          <p class="lead">Siete temas de física con fotografías reales anotadas, simulaciones que controlas tú, videos en español, problemas que cambian de datos cada vez y un examen por tema.</p>
+          <div class="cta">${nx ? `<a class="btn big" href="#tema-${nx.t.id}" data-sub="${nx.s.id}" id="go-next">${goLabel} ${ICON.right}</a>` : '<a class="btn big" href="#progreso">Ver mi progreso</a>'}
+            <a class="tlink" href="#temas" id="go-temas">Ver los ${TEMAS.length} temas ${ICON.down}</a></div>
+          <dl class="spec">
+            <div><dd>${totalSubs()}</dd><dt>subtemas</dt></div>
+            <div><dd>${totalVideos()}</dd><dt>videos</dt></div>
+            <div><dd>${PB.items.length}</dd><dt>problemas</dt></div>
+            <div><dd>${TEMAS.length * 3}</dd><dt>minijuegos</dt></div>
           </dl>
           <p class="credit">Créditos de creación: <b>Profra. Georgina Hernández Barrera</b></p>
         </div>
-        ${heroOrbit()}
+        ${exhibit()}
       </section>
-      <section class="marquee" aria-label="Galería de fenómenos">
+      <section class="marquee" aria-label="Fotografías de los subtemas">
         <div class="mq"><div class="mq-track">${strip(photos.slice(0, half))}${strip(photos.slice(0, half))}</div></div>
         <div class="mq rev"><div class="mq-track">${strip(photos.slice(half))}${strip(photos.slice(half))}</div></div>
       </section>
+      <p class="film-cap"><span>${photos.length} fenómenos fotografiados · toca uno para ir a su subtema</span><span>Wikimedia Commons</span></p>
+      <section class="band" id="temas">
+        <div class="sec-h rv"><span class="kick">Índice</span><h2>Siete temas, en el orden del curso</h2>
+          <p class="muted">Cada tema trae teoría con ejemplos resueltos, un laboratorio, un problemario, tres minijuegos y un examen.</p></div>
+        ${topicIndex()}
+      </section>
       <section class="band dash">
-        <div class="dash-card glass rv" style="--c1:#7c5cff">
-          ${UI.ring(all.pct, 120, 10)}
-          <div><span class="kick">Tu avance general</span><h2>${all.rango.name} <small>· Nivel ${all.rango.i}</small></h2>
-            <p class="muted">${all.rango.xp} XP${all.rango.next ? ` · faltan ${all.rango.next - all.rango.xp} XP para el siguiente nivel` : ''}</p>${UI.bar(all.rango.pct)}</div>
-          ${nx ? `<div class="next"><span class="kick">Siguiente paso</span><p><small>Tema ${nx.t.id} · ${nx.t.nombre}</small><b>${nx.s.id} ${nx.s.t}</b></p>
-            <a class="btn sm" href="#tema-${nx.t.id}" data-sub="${nx.s.id}">Continuar ${ICON.right}</a></div>` : '<div class="next"><b>¡Estudiaste todos los subtemas!</b></div>'}
+        <div class="dash-card glass rv">
+          ${UI.ring(all.pct, 112, 6)}
+          <div><span class="kick">Tu cuaderno</span><h2>${all.rango.name} <small>nivel ${all.rango.i}</small></h2>
+            <p class="muted">${all.rango.xp} XP${all.rango.next ? ` · te faltan ${all.rango.next - all.rango.xp} XP para subir de nivel` : ''}</p>${UI.bar(all.rango.pct)}</div>
+          ${nx ? `<div class="next"><span class="kick">Lo que sigue</span><p><small>Tema ${nx.t.id} · ${nx.t.nombre}</small><b>${nx.s.id} ${nx.s.t}</b></p>
+            <a class="btn sm" href="#tema-${nx.t.id}" data-sub="${nx.s.id}">Ir al subtema ${ICON.right}</a></div>` : '<div class="next"><b>Estudiaste los 55 subtemas.</b></div>'}
         </div>
       </section>
-      <section class="band" id="temas">
-        <div class="sec-h rv"><span class="kick">7 temas</span><h2>Elige tu siguiente aventura</h2><p class="muted">Cada tema combina teoría ampliada, un laboratorio, un problemario, tres minijuegos y un examen.</p></div>
-        <div class="bento">${TEMAS.map((t, i) => { const sc = Progress.temaScore(t);
-          return `<a class="tcard rv" href="#tema-${t.id}" style="${temaVars(t)};--d:${i * 60}ms" data-tilt>
-            <span class="tc-img">${UI.photo('t' + t.id)}</span><span class="glare"></span>
-            <span class="tc-num">${String(t.id).padStart(2, '0')}</span>
-            <span class="tc-ring">${UI.ring(sc.pct, 56, 5)}</span>
-            <span class="tc-body"><h3>${t.nombre}</h3><p>${t.frase}</p>
-              <span class="tc-meta"><span>${t.subtemas.length} subtemas</span><span>${videosOf(t)} videos</span><span>${PB.ofTema(t.id).length} problemas</span></span>
-              <span class="tc-go">Entrar ${ICON.right}</span></span></a>`; }).join('')}</div>
-      </section>
       <section class="band how">
-        <div class="sec-h rv"><span class="kick">Método</span><h2>Así aprendes en cada tema</h2></div>
-        <ol class="steps-how">${[[ICON.read, 'Lee', 'Teoría con ideas clave, ejemplos y errores comunes.'], [ICON.video, 'Mira', 'Videos en español dentro de cada subtema.'],
-          [ICON.lab, 'Experimenta', 'Simulaciones con retos que puedes controlar.'], [ICON.calc, 'Practica', 'Problemas con pista y solución paso a paso.'], [ICON.trophy, 'Demuestra', 'Examen con calificación y retroalimentación.']]
-          .map(([ic, h, p], i) => `<li class="rv" style="--d:${i * 90}ms"><span class="hi">${ic}</span><b>${h}</b><p>${p}</p></li>`).join('')}</ol>
+        <div class="sec-h rv"><span class="kick">Cómo se estudia cada tema</span><h2>Leer, mirar, probar, resolver y demostrar</h2></div>
+        <ol class="steps-how">${[['Lee', 'Teoría con ideas clave, un ejemplo resuelto paso a paso y los errores más comunes.'], ['Mira', 'Videos en español dentro de cada subtema, sin salir de la página.'],
+          ['Experimenta', 'Un laboratorio con controles y un reto que se comprueba solo.'], ['Practica', 'Problemas con pista y solución; cada vez salen datos nuevos.'], ['Demuestra', 'Diez preguntas al azar, con cronómetro y calificación de 0 a 10.']]
+          .map(([h, p], i) => `<li class="rv" style="--d:${i * 80}ms"><b>${h}</b><p>${p}</p></li>`).join('')}</ol>
       </section>`;
     wireHome();
   }
 
   function wireHome() {
-    Motion.rotator($('.rot'), ['mueve', 'ilumina', 'calienta', 'electriza', 'magnetiza', 'equilibra']);
-    atom($('#atom'));
+    wireExhibit();
+    wireIndex();
     $$('[data-sub]', view()).forEach((a) => a.addEventListener('click', () => { pendingScroll = 's-' + a.dataset.sub.replace('.', '-'); }));
     $('#go-temas').addEventListener('click', (e) => { e.preventDefault(); $('#temas').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' }); });
   }
 
-  /* Átomo animado en el centro de la órbita de fotos */
-  function atom(c) {
-    if (!c) return;
-    FX.loop(c, (ctx, W, H, t) => {
-      const cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.42;
-      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.5);
-      g.addColorStop(0, 'rgba(255,214,102,.95)'); g.addColorStop(1, 'rgba(255,107,53,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 0.5, 0, 6.283); ctx.fill();
-      ['#6ee7ff', '#f472b6', '#a3e635'].forEach((col, i) => {
-        ctx.save(); ctx.translate(cx, cy); ctx.rotate(i * Math.PI / 3 + t * 0.15);
-        ctx.strokeStyle = col; ctx.globalAlpha = 0.55; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.ellipse(0, 0, R, R * 0.36, 0, 0, 6.283); ctx.stroke();
-        const a = t * (1.6 + i * 0.4) + i * 2;
-        ctx.globalAlpha = 1; ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 16;
-        ctx.beginPath(); ctx.arc(Math.cos(a) * R, Math.sin(a) * R * 0.36, 5, 0, 6.283); ctx.fill();
-        ctx.restore();
-      });
-      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx, cy, 7, 0, 6.283); ctx.fill();
+  /* Visor: cambia de figura con un barrido cada SLIDE_MS; se pausa con el mouse encima */
+  function wireExhibit() {
+    const ex = $('.ex', view());
+    if (!ex) return;
+    const slides = $$('.ex-slide', ex), btns = $$('.ex-idx button', ex);
+    let cur = 0, timer = 0;
+    const caption = () => {
+      const t = TEMAS[cur];
+      $('#ex-n').textContent = `FIG. ${String(t.id).padStart(2, '0')}`;
+      $('#ex-t').innerHTML = `<b>${t.nombre}.</b> ${FIGS[t.id].lugar}`;
+      $('#ex-go').href = `#tema-${t.id}`;
+      ex.setAttribute('style', `${temaVars(t)};--dur:${SLIDE_MS}ms`);
+    };
+    const schedule = () => { clearTimeout(timer); if (!REDUCED) timer = setTimeout(() => { if (ex.isConnected) show((cur + 1) % slides.length); }, SLIDE_MS); };
+    const restartBar = () => { const b = btns[cur]; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); };
+    function show(n) {
+      if (n !== cur) {
+        slides.forEach((s) => s.classList.remove('was'));
+        slides[cur].classList.replace('on', 'was');
+        cur = n;
+        slides[cur].classList.add('on');
+        btns.forEach((b, k) => b.classList.toggle('on', k === cur));
+        caption();
+      }
+      restartBar();
+      if (!ex.classList.contains('paused')) schedule();
+    }
+    btns.forEach((b, k) => b.addEventListener('click', () => show(k)));
+    ex.addEventListener('pointerenter', () => { ex.classList.add('paused'); clearTimeout(timer); });
+    ex.addEventListener('pointerleave', () => { ex.classList.remove('paused'); show(cur); });
+    caption(); schedule();
+  }
+
+  /* Índice: la foto del tema sigue al cursor con un poco de inercia */
+  function wireIndex() {
+    const wrap = $('.idx-wrap', view());
+    if (!wrap || REDUCED || matchMedia('(hover: none)').matches) return;
+    const fl = $('.idx-float', wrap), imgs = $$('img', fl);
+    let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
+    const step = () => {
+      const dx = tx - x; x += dx * 0.16; y += (ty - y) * 0.16;
+      fl.style.setProperty('--fx', x.toFixed(1) + 'px'); fl.style.setProperty('--fy', y.toFixed(1) + 'px');
+      fl.style.setProperty('--fr', Math.max(-7, Math.min(7, dx * 0.04)).toFixed(2) + 'deg');
+      raf = Math.abs(dx) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(step) : 0;
+    };
+    wrap.addEventListener('pointermove', (e) => {
+      const b = wrap.getBoundingClientRect();
+      tx = e.clientX - b.left + 90; ty = e.clientY - b.top - 112;
+      if (!fl.classList.contains('on')) { x = tx; y = ty; }
+      if (!raf) raf = requestAnimationFrame(step);
     });
+    $$('.idx-row', wrap).forEach((r) => r.addEventListener('pointerenter', () => {
+      fl.classList.add('on'); imgs.forEach((im, k) => im.classList.toggle('on', k === +r.dataset.i));
+    }));
+    wrap.addEventListener('pointerleave', () => fl.classList.remove('on'));
   }
 
   /* ---------- Progreso y logros ---------- */
@@ -183,9 +241,9 @@ const App = (() => {
     const u = Auth.current(), all = Progress.overall();
     view().innerHTML = `
       <section class="p-hero band">
-        <div class="glass p-main" style="--c1:#7c5cff">
+        <div class="glass p-main" style="--c1:#f2c14e">
           ${UI.ring(all.pct, 150, 12)}
-          <div><span class="kick">Reporte de aprendizaje</span><h1>${esc(u.user)}</h1>
+          <div><span class="kick">Tu cuaderno de avance</span><h1>${esc(u.user)}</h1>
             <p class="lead">${all.nivel.d}</p>
             <div class="p-rank"><span class="xp-rank big">Nv ${all.rango.i}</span><div><b>${all.rango.name}</b><small>${all.rango.xp} XP${all.rango.next ? ` de ${all.rango.next}` : ''}</small>${UI.bar(all.rango.pct)}</div></div></div>
         </div>
@@ -199,7 +257,7 @@ const App = (() => {
       <section class="band"><div class="sec-h"><span class="kick">Por tema</span><h2>Tu avance en cada tema</h2>
         <p class="muted">El avance combina el mejor examen (40 %), los minijuegos (20 %), el problemario (20 %) y los subtemas estudiados (20 %).</p></div>
         <div class="p-temas">${TEMAS.map((t, k) => { const s = all.scores[k];
-          return `<a class="p-t glass rv" href="#tema-${t.id}" style="${temaVars(t)}" data-tilt>
+          return `<a class="p-t glass rv" href="#tema-${t.id}" style="${temaVars(t)}">
             <span class="pt-img">${UI.photo('t' + t.id)}</span>
             <div class="pt-h">${UI.ring(s.pct, 64, 6)}<div><small>Tema ${t.id}</small><b>${t.nombre}</b><span style="color:${s.nivel.c}">${s.nivel.n}</span></div></div>
             <ul>${[['Examen', s.exam], ['Juegos', s.games], ['Problemario', s.prac], ['Subtemas', s.subs]].map(([l, v]) => `<li><span>${l}</span>${UI.bar(v)}<b>${v}%</b></li>`).join('')}</ul>
@@ -243,7 +301,7 @@ const App = (() => {
     pendingScroll = null;
     if (target) setTimeout(() => target.scrollIntoView({ block: 'start' }), 80); else window.scrollTo(0, 0);
     view().classList.remove('enter'); void view().offsetWidth; view().classList.add('enter');
-    FX.reveal(view()); Motion.tilt(view()); Motion.counters(view()); Motion.parallax(view());
+    FX.reveal(view()); Motion.counters(view()); Motion.parallax(view());
   }
 
   function onVideoClick(e) {
@@ -264,12 +322,10 @@ const App = (() => {
   function start() {
     if (!Auth.current()) {
       document.body.innerHTML = '<main id="gate"></main>';
-      Motion.sky();
       renderAuth($('#gate'), start);
       return;
     }
     shell();
-    Motion.sky();
     route();
   }
 

@@ -96,16 +96,13 @@ function mixHex(a, b, t) {
   return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('');
 }
 
-/* Paleta neón de cada tema: c1 → c2 forman su degradado; deep es el fondo oscuro teñido */
-const PALETA = {
-  1: ['#4f8cff', '#6ee7ff'], 2: ['#ff6b35', '#ffc23d'], 3: ['#a855f7', '#f472b6'], 4: ['#ff4d4d', '#ff9f43'],
-  5: ['#ffc800', '#a3e635'], 6: ['#14d9c5', '#38bdf8'], 7: ['#ec4899', '#8b5cf6']
-};
+/* Un color plano por tema; c2 es su versión clara para texto sobre fondo oscuro y deep el fondo teñido */
+const PALETA = { 1: '#5b8def', 2: '#ee8746', 3: '#a98ae8', 4: '#e0604d', 5: '#d8b53e', 6: '#3dbaa6', 7: '#d96b9e' };
 function prepareTemas() {
   TEMAS.forEach((t) => {
-    const [c1, c2] = PALETA[t.id] || [t.color, t.color];
-    t.color = c1; t.c2 = c2;
-    t.deep = mixHex(c1, '#070912', 0.82);
+    const c1 = PALETA[t.id] || t.color;
+    t.color = c1; t.c2 = mixHex(c1, '#ffffff', 0.32);
+    t.deep = mixHex(c1, '#0e1014', 0.86);
   });
 }
 /* Variables CSS del tema para un elemento */

@@ -11,11 +11,11 @@ const Progress = (() => {
   const emit = (gain) => listeners.forEach((f) => f(gain));
 
   const NIVELES = [
-    { min: 90, n: 'Maestro', d: 'Dominas el tema y puedes explicarlo a otros.', c: '#3ddc97' },
-    { min: 70, n: 'Experto', d: 'Comprendes bien el tema; repasa los detalles.', c: '#4cc9f0' },
-    { min: 40, n: 'Aprendiz', d: 'Vas por buen camino; practica más ejercicios.', c: '#ffb347' },
-    { min: 1, n: 'Explorador', d: 'Estás comenzando; revisa los videos y fórmulas.', c: '#f9d65c' },
-    { min: 0, n: 'Sin iniciar', d: 'Aún no hay actividad en este tema.', c: '#8b93b8' }
+    { min: 90, n: 'Maestro', d: 'Dominas el tema y puedes explicarlo a otros.', c: '#4cc38a' },
+    { min: 70, n: 'Experto', d: 'Comprendes bien el tema; repasa los detalles.', c: '#6fa0f0' },
+    { min: 40, n: 'Aprendiz', d: 'Vas por buen camino; practica más ejercicios.', c: '#f0a04b' },
+    { min: 1, n: 'Explorador', d: 'Estás comenzando; revisa los videos y fórmulas.', c: '#d8b53e' },
+    { min: 0, n: 'Sin iniciar', d: 'Aún no hay actividad en este tema.', c: '#6f7580' }
   ];
   /* Rangos por experiencia acumulada */
   const RANGOS = [

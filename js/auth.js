@@ -161,14 +161,13 @@ const Auth = (() => {
 function renderAuth(root, onDone) {
   root.innerHTML = `
   <section class="gate">
-    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="gate-art">
-      <div class="gate-photos" aria-hidden="true">${TEMAS.map((t, i) => `<span style="--i:${i};${temaVars(t)}">${UI.photo('t' + t.id, 'kb')}</span>`).join('')}</div>
+      <div class="gate-photos" aria-hidden="true">${TEMAS.map((t) => `<span>${UI.photo('t' + t.id, 'kb')}</span>`).join('')}</div>
       <div class="gate-intro">
-        <span class="pill"><i class="dot"></i> Curso de Física General</span>
-        <h1>Física <span class="grad-t">Interactiva</span></h1>
-        <p class="lead">Fotos reales, simulaciones, videos en español, ${PB.items.length} problemas con solución paso a paso y un examen por tema.</p>
-        <ol class="gate-temas">${TEMAS.map((t) => `<li style="${temaVars(t)}"><i></i>${t.nombre}</li>`).join('')}</ol>
+        <span class="kick">Curso de Física General</span>
+        <h1>Física <em>Interactiva</em></h1>
+        <p class="lead">Fotografías anotadas, laboratorios, videos en español, ${PB.items.length} tipos de problema con solución paso a paso y un examen por tema.</p>
+        <ol class="gate-temas">${TEMAS.map((t) => `<li style="${temaVars(t)}">${t.nombre}</li>`).join('')}</ol>
         <p class="credit">Créditos de creación: <b>Profra. Georgina Hernández Barrera</b></p>
       </div>
     </div>
@@ -305,5 +304,4 @@ function renderAuth(root, onDone) {
     }
   });
 
-  /* fondo animado: cielo de estrellas global (Motion.sky) */
 }

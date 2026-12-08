@@ -8,14 +8,14 @@ const Quiz = (() => {
     const sc = Progress.temaScore(tema);
     root.innerHTML = `
       <div class="exam-intro rv">
-        <span class="exam-ic">${ICON.trophy}</span><h2>¿Listo para demostrar lo que sabes?</h2>
+        <span class="exam-ic">${ICON.exam}</span><h2>Cómo funciona el examen</h2>
         <ul class="rules">
           <li><b>${N} preguntas</b> elegidas al azar de un banco de ${tema.examen.length}.</li>
           <li>Las opciones cambian de orden en cada intento.</li>
           <li>Al terminar verás tu calificación (0 a 10), tu nivel y la explicación de cada respuesta.</li>
           <li>Se guarda tu mejor resultado. Intentos realizados: <b>${sc.attempts}</b>${sc.attempts ? ` · mejor: <b>${sc.exam}%</b>` : ''}.</li>
         </ul>
-        <button class="btn glow big" id="go">Comenzar examen ${ICON.right}</button>
+        <button class="btn big" id="go">Comenzar examen ${ICON.right}</button>
       </div>`;
     $('#go', root).addEventListener('click', () => run(root, tema));
   }

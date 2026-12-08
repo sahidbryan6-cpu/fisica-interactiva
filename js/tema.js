@@ -13,7 +13,7 @@ const TemaView = (() => {
   const videosOf = (t) => t.subtemas.reduce((n, s) => n + s.v.length, 0);
 
   function equation(f, no) {
-    return `<div class="eq" data-tilt>
+    return `<div class="eq">
       <div class="eq-top"><span class="eq-name">${f.n}</span><span class="eq-no">Ec. ${no}</span></div>
       <div class="eq-math">${f.f}</div>
       ${f.vars.length ? `<dl class="eq-vars">${f.vars.map(([s, m, u]) => `<div><dt>${s}</dt><dd>${m}</dd><dd class="u">${u}</dd></div>`).join('')}</dl>` : ''}
@@ -42,17 +42,17 @@ const TemaView = (() => {
         <div class="prose rv">${s.intro}</div>
         <aside class="sub-aside rv">${s.v.map(UI.videoCard).join('')}</aside>
       </div>
-      ${x.k.length ? `<h3 class="h-sec">${ICON.key} Ideas clave</h3>
+      ${x.k.length ? `<h3 class="h-sec">Ideas clave</h3>
       <div class="keys">${x.k.map((k, i) => `<div class="key rv" style="--d:${i * 90}ms"><b>${i + 1}</b><p>${k}</p></div>`).join('')}</div>` : ''}
-      <h3 class="h-sec">${ICON.globe} En la vida cotidiana</h3>
-      <div class="apps">${s.vida.map((v, i) => `<div class="app rv" style="--d:${i * 70}ms" data-tilt><span>${String(i + 1).padStart(2, '0')}</span><p>${v}</p></div>`).join('')}</div>
-      <h3 class="h-sec">${ICON.calc} Ecuaciones y qué significa cada símbolo</h3>
+      <h3 class="h-sec">En la vida cotidiana</h3>
+      <div class="apps">${s.vida.map((v, i) => `<div class="app rv" style="--d:${i * 70}ms"><span>${String(i + 1).padStart(2, '0')}</span><p>${v}</p></div>`).join('')}</div>
+      <h3 class="h-sec">Ecuaciones y qué significa cada símbolo</h3>
       <div class="eqs">${s.formulas.map((f, i) => equation(f, `${s.id}.${i + 1}`)).join('')}</div>
       ${example(s)}
-      ${x.e.length ? `<h3 class="h-sec">${ICON.warn} Errores comunes</h3>
+      ${x.e.length ? `<h3 class="h-sec">Errores comunes</h3>
       <div class="errs">${x.e.map((e) => `<div class="err-c rv">${ICON.x}<p>${e}</p></div>`).join('')}</div>` : ''}
       <div class="quick" data-quick="${s.id}"></div>
-      <div class="fact rv">${ICON.bulb}<div><b>¿Sabías que…?</b><p>${s.dato}</p></div></div>
+      <div class="fact rv">${ICON.bulb}<div><b>Dato curioso</b><p>${s.dato}</p></div></div>
       <button class="study ${seen ? 'done' : ''}" data-sub="${s.id}" ${seen ? 'disabled' : ''}>
         <span class="tick">${ICON.check}</span><span class="st-l">${seen ? 'Subtema estudiado' : 'Marcar como estudiado'}</span>${seen ? '' : '<small>+10 XP</small>'}</button>
     </section>`;
@@ -64,15 +64,15 @@ const TemaView = (() => {
       <div class="th-in">
         <div class="th-txt">
           <a class="crumb" href="#inicio">${ICON.left} Todos los temas</a>
-          <span class="pill">Tema ${t.id} de ${TEMAS.length}</span>
-          <h1 class="grad-t">${t.nombre}</h1>
+          <span class="t-no"><i></i>Tema ${String(t.id).padStart(2, '0')} / ${String(TEMAS.length).padStart(2, '0')}</span>
+          <h1>${t.nombre}</h1>
           <p class="lead">${t.frase}</p>
           <div class="th-chips"><span>${ICON.read}${t.subtemas.length} subtemas</span><span>${ICON.video}${videosOf(t)} videos</span><span>${ICON.calc}${PB.ofTema(t.id).length} problemas</span><span>${ICON.lab}1 laboratorio</span></div>
-          <div class="th-cta"><a class="btn glow" href="#" data-go="intro">Empezar a estudiar ${ICON.right}</a><a class="btn ghost" href="#" data-go="problemario">Ir al problemario</a></div>
+          <div class="th-cta"><a class="btn" href="#" data-go="intro">Empezar a estudiar ${ICON.right}</a><a class="tlink" href="#" data-go="problemario">Ir al problemario ${ICON.down}</a></div>
         </div>
         <div class="th-side">
-          <div class="th-fig glass" data-tilt><canvas aria-hidden="true"></canvas><p>${FIG[t.id]}</p></div>
-          <div class="th-score glass">${UI.ring(sc.pct, 84, 8)}<div><span>Tu avance</span><b style="color:${sc.nivel.c}">${sc.nivel.n}</b></div></div>
+          <div class="th-fig"><canvas aria-hidden="true"></canvas><p data-n="${t.id}">${FIG[t.id]}</p></div>
+          <div class="th-score">${UI.ring(sc.pct, 84, 8)}<div><span>Tu avance</span><b style="color:${sc.nivel.c}">${sc.nivel.n}</b></div></div>
         </div>
       </div>
       <span class="th-credit">${UI.credit('t' + t.id)}</span>
@@ -106,16 +106,16 @@ const TemaView = (() => {
             <section id="intro" class="intro">
               <span class="kick">Propósito del tema</span>
               <p class="lede rv">${t.proposito}</p>
-              <h3 class="h-sec">${ICON.target} Al terminar este tema podrás</h3>
-              <div class="objs">${t.objetivos.map((o, i) => `<div class="obj rv" style="--d:${i * 80}ms"><span>${i + 1}</span><p>${o}</p></div>`).join('')}</div>
+              <h3 class="h-sec">Al terminar este tema podrás</h3>
+              <div class="objs">${t.objetivos.map((o, i) => `<div class="obj rv" style="--d:${i * 80}ms"><span>${String(i + 1).padStart(2, '0')}</span><p>${o}</p></div>`).join('')}</div>
             </section>
             ${t.subtemas.map((s) => subtema(s, t, !!p.seen[s.id])).join('')}
-            <section id="lab" class="part"><span class="kick">${ICON.lab} Experimenta</span><h2 class="h-big">Laboratorio virtual</h2>
+            <section id="lab" class="part"><span class="kick">Experimenta</span><h2 class="h-big">Laboratorio virtual</h2>
               <p class="muted">Mueve los controles, observa qué cambia y completa el reto para ganar <b>+40 XP</b>.</p><div id="lab-box"></div></section>
-            <section id="problemario" class="part"><span class="kick">${ICON.calc} Practica</span><h2 class="h-big">Problemario de ${t.nombre}</h2>
+            <section id="problemario" class="part"><span class="kick">Practica</span><h2 class="h-big">Problemario de ${t.nombre}</h2>
               <p class="muted">Cada problema genera datos nuevos cuando quieres. Escribe tu respuesta, pide una pista o revisa la solución paso a paso. Las respuestas se aceptan con un margen del 2 %.</p>
               <div id="pset"></div></section>
-            <section id="juegos" class="part"><span class="kick">${ICON.game} Juega</span><h2 class="h-big">Minijuegos</h2>
+            <section id="juegos" class="part"><span class="kick">Juega</span><h2 class="h-big">Minijuegos</h2>
               <div class="seg-tabs" role="tablist">
                 <button role="tab" data-g="memo" aria-selected="true">Memorama <small>${sc.g.memo || 0}%</small></button>
                 <button role="tab" data-g="vf" aria-selected="false">Verdadero o falso <small>${sc.g.vf || 0}%</small></button>
@@ -123,9 +123,9 @@ const TemaView = (() => {
               <div id="game-box" class="game-box"></div></section>
             <section id="evaluacion" class="exam-cta">
               <div class="ec-img">${UI.photo('t' + t.id, '', 40)}</div>
-              <div class="ec-txt"><span class="kick">${ICON.trophy} Evaluación</span><h2>Examen de ${t.nombre}</h2>
+              <div class="ec-txt"><span class="kick">Evaluación</span><h2>Examen de ${t.nombre}</h2>
                 <p>10 preguntas al azar, cronómetro, calificación de 0 a 10 y la explicación de cada respuesta.</p>
-                <a class="btn glow" href="#examen-${t.id}">Presentar examen ${ICON.right}</a></div>
+                <a class="btn" href="#examen-${t.id}">Presentar examen ${ICON.right}</a></div>
             </section>
             <nav class="pager">
               ${prev ? `<a href="#tema-${prev.id}" style="${temaVars(prev)}">${UI.photo('t' + prev.id)}<span><small>${ICON.left} Tema anterior</small>${prev.nombre}</span></a>` : '<span></span>'}
@@ -203,7 +203,7 @@ const TemaView = (() => {
       <header class="t-hero slim" style="${temaVars(t)}">
         <div class="th-img">${UI.photo('t' + t.id, 'kb', 60)}</div>
         <div class="th-in"><div class="th-txt"><a class="crumb" href="#tema-${t.id}">${ICON.left} Volver a ${t.nombre}</a>
-          <span class="pill">${ICON.trophy} Evaluación · Tema ${t.id}</span><h1 class="grad-t">Examen de ${t.nombre}</h1></div></div>
+          <span class="t-no"><i></i>Evaluación · Tema ${String(t.id).padStart(2, '0')}</span><h1>Examen de ${t.nombre}</h1></div></div>
       </header>
       <div class="exam-wrap" style="${temaVars(t)}"><div id="exam-box" class="glass"></div></div>`;
     Quiz.intro($('#exam-box'), t);
