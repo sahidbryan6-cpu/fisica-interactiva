@@ -4,6 +4,8 @@
 const Games = (() => {
   function finish(root, tema, game, pct, msg) {
     Progress.saveGame(tema.id, game, pct);
+    Motion.beep(pct >= 60 ? 'win' : 'bad');
+    if (pct >= 80) Motion.confetti(100);
     const lvl = Progress.nivel(pct);
     const box = document.createElement('div');
     box.className = 'game-end';

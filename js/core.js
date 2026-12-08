@@ -96,15 +96,20 @@ function mixHex(a, b, t) {
   return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('');
 }
 
-/* Variantes de color de cada tema: deep (fondo de portada) y lite (acento sobre fondo oscuro) */
+/* Paleta neón de cada tema: c1 → c2 forman su degradado; deep es el fondo oscuro teñido */
+const PALETA = {
+  1: ['#4f8cff', '#6ee7ff'], 2: ['#ff6b35', '#ffc23d'], 3: ['#a855f7', '#f472b6'], 4: ['#ff4d4d', '#ff9f43'],
+  5: ['#ffc800', '#a3e635'], 6: ['#14d9c5', '#38bdf8'], 7: ['#ec4899', '#8b5cf6']
+};
 function prepareTemas() {
-  const root = document.documentElement.style;
   TEMAS.forEach((t) => {
-    t.deep = mixHex(t.color, '#0b0d12', 0.72);
-    t.lite = mixHex(t.color, '#ffffff', 0.45);
-    root.setProperty('--acc-' + t.id, `light-dark(${t.color}, ${t.lite})`);
+    const [c1, c2] = PALETA[t.id] || [t.color, t.color];
+    t.color = c1; t.c2 = c2;
+    t.deep = mixHex(c1, '#070912', 0.82);
   });
 }
+/* Variables CSS del tema para un elemento */
+const temaVars = (t) => `--c1:${t.color};--c2:${t.c2};--deep:${t.deep}`;
 
 /* Diálogo modal propio (alert/confirm del navegador se evitan) */
 function modal(html, opts = {}) {

@@ -8,14 +8,14 @@ const Quiz = (() => {
     const sc = Progress.temaScore(tema);
     root.innerHTML = `
       <div class="exam-intro rv">
-        <h2>Examen: ${tema.nombre}</h2>
+        <span class="exam-ic">${ICON.trophy}</span><h2>¿Listo para demostrar lo que sabes?</h2>
         <ul class="rules">
           <li><b>${N} preguntas</b> elegidas al azar de un banco de ${tema.examen.length}.</li>
           <li>Las opciones cambian de orden en cada intento.</li>
           <li>Al terminar verás tu calificación (0 a 10), tu nivel y la explicación de cada respuesta.</li>
           <li>Se guarda tu mejor resultado. Intentos realizados: <b>${sc.attempts}</b>${sc.attempts ? ` · mejor: <b>${sc.exam}%</b>` : ''}.</li>
         </ul>
-        <button class="btn" id="go">Comenzar examen</button>
+        <button class="btn glow big" id="go">Comenzar examen ${ICON.right}</button>
       </div>`;
     $('#go', root).addEventListener('click', () => run(root, tema));
   }
@@ -69,7 +69,7 @@ const Quiz = (() => {
     root.innerHTML = `
       <div class="exam-res">
         <div class="score" style="--c:${lvl.c}">
-          <div class="grade"><span>${(good / qs.length * 10).toFixed(1)}</span><small>de 10</small></div>
+          <div class="grade" style="--c1:${lvl.c}">${UI.ring(pct, 150, 12, false)}<span>${(good / qs.length * 10).toFixed(1)}</span><small>de 10</small></div>
           <div>
             <h2>${pct >= 60 ? 'Examen aprobado' : 'Examen no aprobado'}</h2>
             <p>Acertaste <b>${good} de ${qs.length}</b> en ${Math.floor(secs / 60)} min ${secs % 60} s.</p>
@@ -88,6 +88,8 @@ const Quiz = (() => {
         <div class="exam-nav"><button class="btn" id="again">Repetir examen</button><a class="btn ghost" href="#tema-${tema.id}">Volver al tema</a><a class="btn ghost" href="#progreso">Ver mi progreso</a></div>
       </div>`;
     $('#again', root).addEventListener('click', () => run(root, tema));
+    Motion.beep(pct >= 60 ? 'win' : 'bad');
+    if (pct >= 60) Motion.confetti(pct >= 90 ? 200 : 110);
     window.scrollTo({ top: root.getBoundingClientRect().top + scrollY - 90, behavior: REDUCED ? 'auto' : 'smooth' });
   }
 

@@ -161,14 +161,15 @@ const Auth = (() => {
 function renderAuth(root, onDone) {
   root.innerHTML = `
   <section class="gate">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="gate-art">
-      <canvas class="gate-bg" aria-hidden="true"></canvas>
+      <div class="gate-photos" aria-hidden="true">${TEMAS.map((t, i) => `<span style="--i:${i};${temaVars(t)}">${UI.photo('t' + t.id, 'kb')}</span>`).join('')}</div>
       <div class="gate-intro">
-        <p class="kicker">Curso de Física General</p>
-        <h1>Física Interactiva</h1>
-        <p class="lead">Siete temas explicados a fondo, con ecuaciones comentadas, videos, laboratorios virtuales y una evaluación por tema.</p>
-        <ol class="gate-temas">${TEMAS.map((t) => `<li><span>Tema ${t.id}</span>${t.nombre}</li>`).join('')}</ol>
-        <p class="credit">Créditos de creación: Profra. Georgina Hernández Barrera</p>
+        <span class="pill"><i class="dot"></i> Curso de Física General</span>
+        <h1>Física <span class="grad-t">Interactiva</span></h1>
+        <p class="lead">Fotos reales, simulaciones, videos en español, ${PB.items.length} problemas con solución paso a paso y un examen por tema.</p>
+        <ol class="gate-temas">${TEMAS.map((t) => `<li style="${temaVars(t)}"><i></i>${t.nombre}</li>`).join('')}</ol>
+        <p class="credit">Créditos de creación: <b>Profra. Georgina Hernández Barrera</b></p>
       </div>
     </div>
     <div class="gate-card" role="region" aria-label="Acceso">
@@ -304,5 +305,5 @@ function renderAuth(root, onDone) {
     }
   });
 
-  FX.scene(5, $('.gate-bg', root), 'gate');
+  /* fondo animado: cielo de estrellas global (Motion.sky) */
 }

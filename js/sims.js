@@ -31,8 +31,10 @@ const Sims = (() => {
   }
 
   const done = (temaId, msg) => {
+    const first = !Progress.load().lab[temaId];
     Progress.markLab(temaId);
     toast(msg, 'ok');
+    if (first) { Motion.beep('win'); Motion.confetti(140); }
   };
 
   /* 1. Estática: balancín */

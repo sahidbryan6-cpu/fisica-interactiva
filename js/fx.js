@@ -272,8 +272,8 @@ const FX = (() => {
     loop(canvas, (ctx, W, H, t) => {
       const dark = mode !== 'light';
       const colors = dark
-        ? { fg: 'rgba(255,255,255,.9)', acc: mode === 'gate' ? '#f2c94c' : tema.lite, mute: 'rgba(255,255,255,.22)', bg: mode === 'gate' ? '#10131a' : tema.deep }
-        : { fg: css('--ink'), acc: css('--acc-' + id), mute: css('--rule-strong'), bg: css('--paper') };
+        ? { fg: 'rgba(255,255,255,.92)', acc: mode === 'gate' ? '#ffd166' : tema.c2, mute: 'rgba(255,255,255,.22)', bg: '#0c1024' }
+        : { fg: '#1b2240', acc: tema.color, mute: 'rgba(27,34,64,.25)', bg: '#ffffff' };
       scenes[id](ctx, W, H, t, colors);
     });
   }
