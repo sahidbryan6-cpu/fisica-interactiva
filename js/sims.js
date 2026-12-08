@@ -33,7 +33,6 @@ const Sims = (() => {
   const done = (temaId, msg) => {
     Progress.markLab(temaId);
     toast(msg, 'ok');
-    confetti(70);
   };
 
   /* 1. Estática: balancín */
@@ -71,12 +70,12 @@ const Sims = (() => {
       const block = (x, m, c) => {
         const s = 18 + m * 4;
         ctx.fillStyle = c; ctx.fillRect(x - s / 2, -6 - s, s, s);
-        ctx.fillStyle = '#fff'; ctx.font = '700 13px Nunito'; ctx.textAlign = 'center'; ctx.fillText(m + ' kg', x, -6 - s / 2 + 5);
+        ctx.fillStyle = '#fff'; ctx.font = '700 13px Inter'; ctx.textAlign = 'center'; ctx.fillText(m + ' kg', x, -6 - s / 2 + 5);
       };
-      block(-val(root, 'd1') * px, val(root, 'm1'), '#2F6FDB');
-      block(target.d * px, target.m, '#E0432F');
+      block(-val(root, 'd1') * px, val(root, 'm1'), '#2B59C3');
+      block(target.d * px, target.m, '#C92A2A');
       ctx.restore();
-      ctx.fillStyle = ink; ctx.font = '600 13px Nunito'; ctx.textAlign = 'center';
+      ctx.fillStyle = ink; ctx.font = '600 13px Inter'; ctx.textAlign = 'center';
       ctx.fillText('marcas cada 1 m', cx, cy + 66);
     });
   }
@@ -101,10 +100,10 @@ const Sims = (() => {
     });
     FX.loop(canvas, (ctx, W, H) => {
       const scale = (W - 60) / 80, ox = 30, oy = H - 40, ink = FX.css('--ink');
-      ctx.fillStyle = '#7cc46b'; ctx.fillRect(0, oy, W, 40);
-      for (let m = 0; m <= 80; m += 10) { ctx.fillStyle = ink; ctx.font = '12px Nunito'; ctx.textAlign = 'center'; ctx.fillText(m + ' m', ox + m * scale, oy + 26); }
+      ctx.fillStyle = '#d5dbe3'; ctx.fillRect(0, oy, W, 40);
+      for (let m = 0; m <= 80; m += 10) { ctx.fillStyle = ink; ctx.font = '12px Inter'; ctx.textAlign = 'center'; ctx.fillText(m + ' m', ox + m * scale, oy + 26); }
       const tx = ox + target * scale;
-      [16, 11, 6].forEach((r, i) => { ctx.fillStyle = i % 2 ? '#fff' : '#E0432F'; ctx.beginPath(); ctx.ellipse(tx, oy, r * 1.6, r * 0.5, 0, 0, Math.PI * 2); ctx.fill(); });
+      [16, 11, 6].forEach((r, i) => { ctx.fillStyle = i % 2 ? '#fff' : '#C92A2A'; ctx.beginPath(); ctx.ellipse(tx, oy, r * 1.6, r * 0.5, 0, 0, Math.PI * 2); ctx.fill(); });
       ctx.save(); ctx.translate(ox, oy); ctx.rotate(-val(root, 'ang') * Math.PI / 180);
       ctx.fillStyle = ink; ctx.fillRect(-4, -8, 42, 16); ctx.restore();
       ctx.fillStyle = '#555'; ctx.beginPath(); ctx.arc(ox, oy, 12, 0, Math.PI * 2); ctx.fill();
@@ -124,10 +123,10 @@ const Sims = (() => {
             $('#st', root).textContent = `Cayó a ${R.toFixed(1)} m (${R > target ? 'te pasaste' : 'te faltó'}). Aciertos: ${hits}`; $('#st', root).className = 'state';
           }
         }
-        ctx.strokeStyle = '#F08A24'; ctx.lineWidth = 2; ctx.setLineDash([5, 5]); ctx.beginPath();
+        ctx.strokeStyle = '#D9480F'; ctx.lineWidth = 2; ctx.setLineDash([5, 5]); ctx.beginPath();
         shot.trail.forEach(([a, b], i) => (i ? ctx.lineTo(a, b) : ctx.moveTo(a, b))); ctx.stroke(); ctx.setLineDash([]);
         const p = shot.trail[shot.trail.length - 1];
-        if (p) { ctx.fillStyle = '#F08A24'; ctx.beginPath(); ctx.arc(p[0], p[1], 8, 0, Math.PI * 2); ctx.fill(); }
+        if (p) { ctx.fillStyle = '#D9480F'; ctx.beginPath(); ctx.arc(p[0], p[1], 8, 0, Math.PI * 2); ctx.fill(); }
       }
     });
   }
@@ -170,7 +169,7 @@ const Sims = (() => {
       if (!tir) { const a2 = Math.asin(s2); beam(cx, cy, cx + Math.sin(a2) * L, cy + Math.cos(a2) * L, 0.9); }
       const pulse = (t * 0.6) % 1;
       ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx - Math.sin(a1) * (1 - pulse) * W * 0.5, cy - Math.cos(a1) * (1 - pulse) * W * 0.5, 4, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = FX.css('--ink'); ctx.font = '600 14px Nunito'; ctx.textAlign = 'left';
+      ctx.fillStyle = FX.css('--ink'); ctx.font = '600 14px Inter'; ctx.textAlign = 'left';
       ctx.fillText(`${$('#m1', root).value} (n = ${n1})`, 12, 22); ctx.fillText(`${$('#m2', root).value} (n = ${n2})`, 12, H - 12);
     });
   }
@@ -211,8 +210,8 @@ const Sims = (() => {
       ctx.fillStyle = FX.css('--card'); ctx.strokeStyle = FX.css('--ink'); ctx.lineWidth = 3;
       ctx.beginPath(); ctx.arc(gx, gy, gr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       const a = Math.PI * 0.75 + clamp(P / 400, 0, 1) * Math.PI * 1.5;
-      FX.arrow(ctx, gx, gy, gx + Math.cos(a) * gr * 0.8, gy + Math.sin(a) * gr * 0.8, '#E0432F', 3);
-      ctx.fillStyle = FX.css('--ink'); ctx.font = '600 12px Nunito'; ctx.textAlign = 'center'; ctx.fillText('kPa', gx, gy + gr * 0.55);
+      FX.arrow(ctx, gx, gy, gx + Math.cos(a) * gr * 0.8, gy + Math.sin(a) * gr * 0.8, '#C92A2A', 3);
+      ctx.fillStyle = FX.css('--ink'); ctx.font = '600 12px Inter'; ctx.textAlign = 'center'; ctx.fillText('kPa', gx, gy + gr * 0.55);
     });
   }
 
@@ -238,18 +237,18 @@ const Sims = (() => {
       const len = clamp(Math.log10(F * 1000 + 1) * 28, 0, W * 0.28) * (1 + 0.04 * Math.sin(t * 6));
       const dir = q1 * q2 > 0 ? -1 : 1;
       if (q1 * q2 !== 0) {
-        FX.arrow(ctx, x1, cy - 40, x1 + dir * len, cy - 40, '#E0A800', 4);
-        FX.arrow(ctx, x2, cy - 40, x2 - dir * len, cy - 40, '#E0A800', 4);
+        FX.arrow(ctx, x1, cy - 40, x1 + dir * len, cy - 40, '#A87A00', 4);
+        FX.arrow(ctx, x2, cy - 40, x2 - dir * len, cy - 40, '#A87A00', 4);
       }
       [[x1, q1], [x2, q2]].forEach(([x, q]) => {
         const rad = 14 + Math.abs(q) * 1.4e6;
-        ctx.fillStyle = q > 0 ? '#E0432F' : q < 0 ? '#2F6FDB' : '#9aa7bd';
+        ctx.fillStyle = q > 0 ? '#C92A2A' : q < 0 ? '#2B59C3' : '#9aa7bd';
         ctx.beginPath(); ctx.arc(x, cy, rad, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.font = '700 18px Fredoka'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#fff'; ctx.font = '700 18px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText(q > 0 ? '+' : q < 0 ? '−' : '0', x, cy + 1); ctx.textBaseline = 'alphabetic';
       });
       ctx.strokeStyle = FX.css('--ink'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x1, cy + 50); ctx.lineTo(x2, cy + 50); ctx.stroke();
-      ctx.fillStyle = FX.css('--ink'); ctx.font = '600 14px Nunito'; ctx.textAlign = 'center'; ctx.fillText(`r = ${r.toFixed(2)} m`, W / 2, cy + 70);
+      ctx.fillStyle = FX.css('--ink'); ctx.font = '600 14px Inter'; ctx.textAlign = 'center'; ctx.fillText(`r = ${r.toFixed(2)} m`, W / 2, cy + 70);
     });
   }
 
@@ -290,12 +289,12 @@ const Sims = (() => {
         g.addColorStop(0, `rgba(255,220,90,${b})`); g.addColorStop(1, 'rgba(255,220,90,0)');
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 46, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = `rgba(255,${200 + 55 * b},${80 + 120 * b},1)`; ctx.beginPath(); ctx.arc(x, y, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = ink; ctx.font = '600 12px Nunito'; ctx.textAlign = 'center'; ctx.fillText(`R${i + 1}: ${p.toFixed(1)} W`, x, y + 32);
+        ctx.fillStyle = ink; ctx.font = '600 12px Inter'; ctx.textAlign = 'center'; ctx.fillText(`R${i + 1}: ${p.toFixed(1)} W`, x, y + 32);
       };
       const dots = (pts) => {
         let total = 0; const segs = [];
         for (let i = 0; i < pts.length - 1; i++) { const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); segs.push(l); total += l; }
-        ctx.fillStyle = '#0E9AA7';
+        ctx.fillStyle = '#0B7285';
         for (let d = phase % 26; d < total; d += 26) {
           let k = 0, rem = d; while (rem > segs[k]) { rem -= segs[k]; k++; }
           const f = rem / segs[k];
@@ -316,7 +315,7 @@ const Sims = (() => {
         xs.forEach((x, i) => bulb(x, H / 2, P[i], i));
       }
       ctx.fillStyle = ink; ctx.fillRect(x0 - 16, H / 2 - 22, 32, 44);
-      ctx.fillStyle = '#fff'; ctx.font = '700 13px Nunito'; ctx.textAlign = 'center'; ctx.fillText(val(root, 'V') + 'V', x0, H / 2 + 5);
+      ctx.fillStyle = '#fff'; ctx.font = '700 13px Inter'; ctx.textAlign = 'center'; ctx.fillText(val(root, 'V') + 'V', x0, H / 2 + 5);
     });
   }
 
@@ -358,14 +357,14 @@ const Sims = (() => {
       const gx = W * 0.2, gy = H * 0.28, gr = Math.min(56, W * 0.1);
       ctx.fillStyle = FX.css('--card'); ctx.strokeStyle = ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(gx, gy, gr, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
       const a = -Math.PI / 2 + clamp(emf / 4, -1, 1) * 1.3;
-      FX.arrow(ctx, gx, gy, gx + Math.cos(a) * gr * 0.85, gy + Math.sin(a) * gr * 0.85, '#D6338A', 3);
-      ctx.fillStyle = ink; ctx.font = '600 12px Nunito'; ctx.textAlign = 'center'; ctx.fillText('galvanómetro', gx, gy + 18);
+      FX.arrow(ctx, gx, gy, gx + Math.cos(a) * gr * 0.85, gy + Math.sin(a) * gr * 0.85, '#A61E4D', 3);
+      ctx.fillStyle = ink; ctx.font = '600 12px Inter'; ctx.textAlign = 'center'; ctx.fillText('galvanómetro', gx, gy + 18);
       const mX = mx * W, ml = Math.min(120, W * 0.2);
-      ctx.fillStyle = '#E0432F'; ctx.fillRect(mX, cy - 16, ml / 2, 32);
-      ctx.fillStyle = '#2F6FDB'; ctx.fillRect(mX - ml / 2, cy - 16, ml / 2, 32);
-      ctx.fillStyle = '#fff'; ctx.font = '700 16px Fredoka'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#C92A2A'; ctx.fillRect(mX, cy - 16, ml / 2, 32);
+      ctx.fillStyle = '#2B59C3'; ctx.fillRect(mX - ml / 2, cy - 16, ml / 2, 32);
+      ctx.fillStyle = '#fff'; ctx.font = '700 16px Inter'; ctx.textBaseline = 'middle';
       ctx.fillText('N', mX + ml / 4, cy + 1); ctx.fillText('S', mX - ml / 4, cy + 1); ctx.textBaseline = 'alphabetic';
-      ctx.fillStyle = ink; ctx.globalAlpha = 0.6 + 0.4 * Math.sin(t * 3); ctx.font = '600 13px Nunito'; ctx.fillText('↔ arrastra', mX, cy + 36); ctx.globalAlpha = 1;
+      ctx.fillStyle = ink; ctx.globalAlpha = 0.6 + 0.4 * Math.sin(t * 3); ctx.font = '600 13px Inter'; ctx.fillText('↔ arrastra', mX, cy + 36); ctx.globalAlpha = 1;
     });
   }
 

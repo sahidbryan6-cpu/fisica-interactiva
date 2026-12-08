@@ -1,6 +1,6 @@
 /* Tema 1: Estática */
 TEMAS.push({
-  id: 1, slug: 'estatica', nombre: 'Estática', color: '#2F6FDB',
+  id: 1, slug: 'estatica', nombre: 'Estática', color: '#2B59C3',
   frase: 'La física de lo que no se mueve… porque todas sus fuerzas se cancelan.',
   proposito: `La estática estudia los cuerpos en <b>equilibrio</b>: objetos en reposo o que se mueven con velocidad constante porque la suma de todas las fuerzas y de todos los giros que actúan sobre ellos es cero. Su propósito es que puedas <b>predecir si algo se sostiene o se cae</b>: un puente, un librero, una escalera recargada en la pared o tu propio cuerpo al cargar una mochila. Es la base de la ingeniería civil, mecánica y la arquitectura.`,
   objetivos: [

@@ -5,10 +5,9 @@ const Games = (() => {
   function finish(root, tema, game, pct, msg) {
     Progress.saveGame(tema.id, game, pct);
     const lvl = Progress.nivel(pct);
-    if (pct >= 80) confetti(80);
     const box = document.createElement('div');
     box.className = 'game-end';
-    box.innerHTML = `<p class="big">${pct}%</p><p><b style="color:${lvl.c}">${lvl.n}</b>: ${esc(msg)}</p><button class="btn">Jugar otra vez</button>`;
+    box.innerHTML = `<p class="big">${pct}<span>%</span></p><p><b style="color:${lvl.c}">${lvl.n}</b>. ${esc(msg)}</p><button class="btn ghost">Jugar otra vez</button>`;
     root.appendChild(box);
     $('button', box).addEventListener('click', () => Games[game](root, tema));
   }
@@ -19,7 +18,7 @@ const Games = (() => {
     let open = [], found = 0, moves = 0, lock = false;
     root.innerHTML = `<div class="g-head"><span>Movimientos: <b id="mv">0</b></span><span>Parejas: <b id="pr">0</b>/${tema.memo.length}</span></div>
       <div class="memo">${cards.map((c, idx) => `<button class="mcard" data-idx="${idx}" aria-label="Carta ${idx + 1}">
-        <span class="face back">?</span><span class="face front ${c.k}">${esc(c.txt)}</span></button>`).join('')}</div>`;
+        <span class="face back"></span><span class="face front ${c.k}">${esc(c.txt)}</span></button>`).join('')}</div>`;
     $$('.mcard', root).forEach((btn) => btn.addEventListener('click', () => {
       if (lock || btn.classList.contains('flip')) return;
       btn.classList.add('flip');
@@ -51,6 +50,7 @@ const Games = (() => {
       <p class="vf-why"></p></div>`;
     const bar = $('.clock i', root);
     const show = () => {
+      if (!bar.isConnected) { clearInterval(timer); return; }
       if (i >= qs.length) {
         clearInterval(timer);
         const pct = Math.round((good / qs.length) * 100);
@@ -64,7 +64,7 @@ const Games = (() => {
       left = 8; bar.style.width = '100%';
       clearInterval(timer);
       timer = setInterval(() => {
-        if (!root.isConnected) { clearInterval(timer); return; }
+        if (!bar.isConnected) { clearInterval(timer); return; }
         left -= 0.1; bar.style.width = (left / 8) * 100 + '%';
         if (left <= 0) answer(null);
       }, 100);

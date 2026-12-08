@@ -1,6 +1,6 @@
 /* Tema 3: Óptica */
 TEMAS.push({
-  id: 3, slug: 'optica', nombre: 'Óptica', color: '#7B4DE0',
+  id: 3, slug: 'optica', nombre: 'Óptica', color: '#6741D9',
   frase: 'Cómo viaja la luz, rebota en espejos y se dobla en lentes.',
   proposito: `La óptica estudia la <b>luz</b>: qué es, cómo se propaga y cómo interactúa con la materia. Su propósito es entender <b>cómo vemos</b> y cómo controlar la luz con espejos, lentes, prismas y fibras. Gracias a la óptica existen los lentes graduados, las cámaras del celular, los microscopios, los telescopios y el internet por fibra óptica.`,
   objetivos: [

@@ -1,6 +1,6 @@
 /* Tema 5: Electrostática */
 TEMAS.push({
-  id: 5, slug: 'electrostatica', nombre: 'Electrostática', color: '#E0A800',
+  id: 5, slug: 'electrostatica', nombre: 'Electrostática', color: '#A87A00',
   frase: 'Cargas en reposo: chispas, rayos y el cabello que se eriza.',
   proposito: `La electrostática estudia las <b>cargas eléctricas en reposo</b> y las fuerzas, campos y energías que producen. Su propósito es explicar fenómenos como los toques al tocar una perilla, los rayos de una tormenta o por qué un globo frotado se pega a la pared, y dar las bases de tecnologías como las fotocopiadoras, las pantallas táctiles, los capacitores y los pararrayos.`,
   objetivos: [

@@ -1,6 +1,6 @@
 /* Tema 6: Electrodinámica */
 TEMAS.push({
-  id: 6, slug: 'electrodinamica', nombre: 'Electrodinámica', color: '#0E9AA7',
+  id: 6, slug: 'electrodinamica', nombre: 'Electrodinámica', color: '#0B7285',
   frase: 'Cargas en movimiento: corriente, resistencias y circuitos.',
   proposito: `La electrodinámica estudia las <b>cargas eléctricas en movimiento</b>, es decir, la <b>corriente eléctrica</b>, y cómo se comporta en los circuitos. Su propósito es que entiendas y calcules lo que pasa en cualquier instalación o aparato: por qué un foco brilla, por qué se funde un fusible, cuánto gastas en el recibo de luz y cómo conectar dispositivos de forma segura. Es la base de toda la electrónica y la ingeniería eléctrica.`,
   objetivos: [

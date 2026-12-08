@@ -161,26 +161,29 @@ const Auth = (() => {
 function renderAuth(root, onDone) {
   root.innerHTML = `
   <section class="gate">
-    <canvas class="gate-bg" aria-hidden="true"></canvas>
-    <div class="gate-intro">
-      <p class="hand">Bienvenida y bienvenido a</p>
-      <h1>Física Interactiva</h1>
-      <p class="lead">Siete temas de física con explicaciones paso a paso, fórmulas desmenuzadas, videos, laboratorios virtuales, minijuegos y un examen por tema.</p>
-      <ul class="gate-temas">${TEMAS.map((t, i) => `<li style="--c:${t.color};--i:${i}"><span>${t.id}</span>${t.nombre}</li>`).join('')}</ul>
-      <p class="credit">Creado para la <b>Profra. Georgina Hernández Barrera</b></p>
+    <div class="gate-art">
+      <canvas class="gate-bg" aria-hidden="true"></canvas>
+      <div class="gate-intro">
+        <p class="kicker">Curso de Física General</p>
+        <h1>Física Interactiva</h1>
+        <p class="lead">Siete temas explicados a fondo, con ecuaciones comentadas, videos, laboratorios virtuales y una evaluación por tema.</p>
+        <ol class="gate-temas">${TEMAS.map((t) => `<li><span>Tema ${t.id}</span>${t.nombre}</li>`).join('')}</ol>
+        <p class="credit">Créditos de creación: Profra. Georgina Hernández Barrera</p>
+      </div>
     </div>
     <div class="gate-card" role="region" aria-label="Acceso">
+      <h2 class="gate-title">Accede a tu curso</h2>
       <div class="tabs" role="tablist">
         <button role="tab" id="tab-reg" aria-selected="true">Crear cuenta</button>
         <button role="tab" id="tab-log" aria-selected="false">Iniciar sesión</button>
       </div>
       <form id="f-reg" novalidate>
-        <p class="hint">Primero regístrate para guardar tus avances y calificaciones.</p>
+        <p class="hint">Regístrate para guardar tus avances y calificaciones.</p>
         <label for="r-user">Nombre de usuario</label>
-        <input id="r-user" autocomplete="username" maxlength="20" placeholder="ej. ana_fisica">
+        <input id="r-user" autocomplete="username" maxlength="20" placeholder="ana_fisica">
         <small class="err" data-for="user"></small>
         <label for="r-email">Correo electrónico</label>
-        <input id="r-email" type="email" autocomplete="email" maxlength="254" placeholder="ej. ana@gmail.com">
+        <input id="r-email" type="email" autocomplete="email" maxlength="254" placeholder="nombre@correo.com">
         <small class="err" data-for="email"></small>
         <button type="button" class="suggest" hidden></button>
         <label for="r-email2">Confirma tu correo</label>
@@ -195,7 +198,7 @@ function renderAuth(root, onDone) {
         <label for="r-pass2">Repite la contraseña</label>
         <input id="r-pass2" type="password" autocomplete="new-password" maxlength="64">
         <small class="err" data-for="pass2"></small>
-        <button class="btn big" type="submit">Crear mi cuenta</button>
+        <button class="btn big block" type="submit">Crear cuenta</button>
         <p class="fine">Tu cuenta se guarda solo en este navegador y dispositivo. La contraseña se guarda cifrada.</p>
       </form>
       <form id="f-log" novalidate hidden>
@@ -205,7 +208,7 @@ function renderAuth(root, onDone) {
         <div class="pw"><input id="l-pass" type="password" autocomplete="current-password" maxlength="64">
           <button type="button" class="eye" aria-label="Mostrar contraseña">ver</button></div>
         <small class="err" id="l-err"></small>
-        <button class="btn big" type="submit">Entrar</button>
+        <button class="btn big block" type="submit">Iniciar sesión</button>
       </form>
     </div>
   </section>`;
@@ -276,13 +279,12 @@ function renderAuth(root, onDone) {
         if (first) first.focus();
         return;
       }
-      confetti();
-      toast('¡Cuenta creada! Bienvenido a Física Interactiva.', 'ok');
+      toast('Cuenta creada correctamente.', 'ok');
       onDone();
     } catch (err) {
       setErr('pass', err.message);
     } finally {
-      btn.disabled = false; btn.textContent = 'Crear mi cuenta';
+      btn.disabled = false; btn.textContent = 'Crear cuenta';
     }
   });
 
@@ -293,14 +295,14 @@ function renderAuth(root, onDone) {
     try {
       const res = await Auth.login($('#l-id', fLog).value, $('#l-pass', fLog).value);
       if (!res.ok) { $('#l-err', fLog).textContent = res.msg; return; }
-      toast('¡Hola de nuevo!', 'ok');
+      toast('Sesión iniciada.', 'ok');
       onDone();
     } catch (err) {
       $('#l-err', fLog).textContent = err.message;
     } finally {
-      btn.disabled = false; btn.textContent = 'Entrar';
+      btn.disabled = false; btn.textContent = 'Iniciar sesión';
     }
   });
 
-  FX.particles($('.gate-bg', root));
+  FX.scene(5, $('.gate-bg', root), 'gate');
 }

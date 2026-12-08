@@ -1,6 +1,6 @@
 /* Tema 2: Dinámica de la partícula */
 TEMAS.push({
-  id: 2, slug: 'dinamica', nombre: 'Dinámica de la partícula', color: '#F08A24',
+  id: 2, slug: 'dinamica', nombre: 'Dinámica de la partícula', color: '#D9480F',
   frase: 'Por qué las cosas se mueven, aceleran, frenan y chocan.',
   proposito: `La dinámica estudia el <b>movimiento y sus causas</b>. Primero aprenderás a <b>describir</b> el movimiento (cinemática: posición, velocidad, aceleración) y después a <b>explicarlo</b> con las leyes de Newton, la energía y la cantidad de movimiento. Su propósito es que puedas <b>predecir</b> dónde estará un objeto, qué fuerza necesita, cuánta energía gasta y qué pasa cuando choca. Con estas ideas se diseñan autos, cohetes, juegos mecánicos y videojuegos.`,
   objetivos: [

@@ -9,11 +9,11 @@ const Progress = (() => {
   const save = (p) => Store.set(key(), p);
 
   const NIVELES = [
-    { min: 90, n: 'Maestro', d: 'Dominas el tema y puedes explicarlo a otros.', c: '#1e9e5a' },
-    { min: 70, n: 'Experto', d: 'Comprendes bien el tema; repasa los detalles.', c: '#2F6FDB' },
-    { min: 40, n: 'Aprendiz', d: 'Vas por buen camino; practica más ejercicios.', c: '#F08A24' },
-    { min: 1, n: 'Explorador', d: 'Estás comenzando; revisa los videos y fórmulas.', c: '#E0432F' },
-    { min: 0, n: 'Sin iniciar', d: 'Aún no hay actividad en este tema.', c: '#8a94a6' }
+    { min: 90, n: 'Maestro', d: 'Dominas el tema y puedes explicarlo a otros.', c: '#2b8a3e' },
+    { min: 70, n: 'Experto', d: 'Comprendes bien el tema; repasa los detalles.', c: '#1c5fb8' },
+    { min: 40, n: 'Aprendiz', d: 'Vas por buen camino; practica más ejercicios.', c: '#b8590b' },
+    { min: 1, n: 'Explorador', d: 'Estás comenzando; revisa los videos y fórmulas.', c: '#7d6608' },
+    { min: 0, n: 'Sin iniciar', d: 'Aún no hay actividad en este tema.', c: '#868e96' }
   ];
 
   function nivel(pct) { return NIVELES.find((n) => pct >= n.min); }

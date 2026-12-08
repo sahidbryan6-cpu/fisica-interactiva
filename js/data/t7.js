@@ -1,6 +1,6 @@
 /* Tema 7: Electromagnetismo */
 TEMAS.push({
-  id: 7, slug: 'electromagnetismo', nombre: 'Electromagnetismo', color: '#D6338A',
+  id: 7, slug: 'electromagnetismo', nombre: 'Electromagnetismo', color: '#A61E4D',
   frase: 'Electricidad y magnetismo: dos caras de la misma fuerza.',
   proposito: `El electromagnetismo estudia la relación entre la <b>electricidad</b> y el <b>magnetismo</b>: una corriente crea un campo magnético, y un campo magnético que cambia crea una corriente. Su propósito es explicar cómo funcionan los <b>motores, generadores, transformadores, bocinas, resonancias magnéticas, cargadores inalámbricos</b> y hasta la propia <b>luz</b>, que es una onda electromagnética. Es la física detrás de casi toda la tecnología moderna.`,
   objetivos: [

@@ -1,6 +1,6 @@
 /* Tema 4: Introducción a la termodinámica */
 TEMAS.push({
-  id: 4, slug: 'termodinamica', nombre: 'Introducción a la termodinámica', color: '#E0432F',
+  id: 4, slug: 'termodinamica', nombre: 'Introducción a la termodinámica', color: '#C92A2A',
   frase: 'Calor, temperatura y la energía que mueve motores y refrigeradores.',
   proposito: `La termodinámica estudia el <b>calor</b>, la <b>temperatura</b> y cómo la energía térmica se transforma en trabajo. Su propósito es explicar por qué un café se enfría, por qué los puentes tienen juntas de dilatación, cómo funcionan el refrigerador y el motor del auto, y por qué ninguna máquina puede ser 100% eficiente. Es fundamental en ingeniería, química, meteorología y medicina.`,
   objetivos: [

@@ -89,32 +89,21 @@ function toast(msg, kind = 'info') {
   setTimeout(() => t.remove(), 3200);
 }
 
-/* Lluvia de confeti para celebrar logros */
-function confetti(count = 120) {
-  if (REDUCED) return;
-  const c = document.createElement('canvas');
-  c.className = 'confetti';
-  document.body.appendChild(c);
-  const ctx = c.getContext('2d');
-  const W = (c.width = innerWidth), H = (c.height = innerHeight);
-  const colors = ['#2F6FDB', '#F08A24', '#7B4DE0', '#E0432F', '#E0A800', '#0E9AA7', '#D6338A'];
-  const parts = Array.from({ length: count }, () => ({
-    x: W / 2 + (Math.random() - 0.5) * 200, y: H * 0.35,
-    vx: (Math.random() - 0.5) * 14, vy: -Math.random() * 14 - 4,
-    r: Math.random() * 6 + 4, a: Math.random() * 6, va: (Math.random() - 0.5) * 0.3,
-    col: colors[(Math.random() * colors.length) | 0]
-  }));
-  let frame = 0;
-  (function tick() {
-    ctx.clearRect(0, 0, W, H);
-    parts.forEach((p) => {
-      p.vy += 0.35; p.x += p.vx; p.y += p.vy; p.a += p.va; p.vx *= 0.99;
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a);
-      ctx.fillStyle = p.col; ctx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2);
-      ctx.restore();
-    });
-    if (++frame < 180) requestAnimationFrame(tick); else c.remove();
-  })();
+/* Mezcla dos colores hex: t = 0 devuelve a, t = 1 devuelve b */
+function mixHex(a, b, t) {
+  const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const [x, y] = [p(a), p(b)];
+  return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('');
+}
+
+/* Variantes de color de cada tema: deep (fondo de portada) y lite (acento sobre fondo oscuro) */
+function prepareTemas() {
+  const root = document.documentElement.style;
+  TEMAS.forEach((t) => {
+    t.deep = mixHex(t.color, '#0b0d12', 0.72);
+    t.lite = mixHex(t.color, '#ffffff', 0.45);
+    root.setProperty('--acc-' + t.id, `light-dark(${t.color}, ${t.lite})`);
+  });
 }
 
 /* Diálogo modal propio (alert/confirm del navegador se evitan) */
